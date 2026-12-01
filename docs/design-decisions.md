@@ -28,6 +28,14 @@ The main choices behind prsist, what each one costs, and the alternatives I turn
 
 **Cost.** Without transcripts, I can't re-run extraction over old sessions after a prompt improves. That's why the [evaluation](evaluation.md) uses my own sessions, labelled by hand, instead of production data.
 
+## Sign in with a code or a link, from one email
+
+**Choice.** prsist has no passwords. The sign-in email carries an 8-digit code, in the subject too so it shows in a phone notification, and a link. The code works in any browser. The link works only in the browser that asked for that email: each send sets its own sealed cookie, and a link opened anywhere else gets a page that says to use the code, before Supabase hears anything. Codes and links last 15 minutes.
+
+**Why.** People often read email on their phone while connecting an app on their laptop. The first version sent only a link, tied to the browser that asked, so opening it on the phone signed nothing in. Adding a code fixed that, but the old link still spent the email's one token at Supabase the moment anything opened it, before prsist could check the browser. A mail scanner that follows links, or a tap on the phone, killed the code too. Checking the browser first keeps the code alive.
+
+**Cost.** A code can be guessed, so prsist allows 5 wrong codes per address every 15 minutes. It counts per address, not per IP, because Supabase sees every call coming from Fly's one address. That means anyone who knows an address can block new sign-ins to it for up to 15 minutes. The cap also guards only prsist's own pages. The CLI has to ship Supabase's publishable key, so anyone can try codes directly on Supabase, which limits calls per IP but not wrong codes per address. Against that, the code has 8 digits instead of Supabase's default 6, and lasts 15 minutes instead of an hour.
+
 ## Extract on prsist's server, not the user's machine
 
 **Choice.** Distillation runs on prsist's server with Claude Haiku 5.5, a small, fast and cheap model.

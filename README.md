@@ -14,6 +14,7 @@ prsist is in private alpha and its source is private. This repo shows what it do
 - **Keeps notes, not conversations.** A small model pulls out the preferences, decisions, plans and facts you stated, and updates older notes they contradict. The transcript is deleted as soon as it's processed, and an hourly sweep removes any still waiting after 23 hours.
 - **Gives them back.** A new session in the same repo starts with that project's notes and your global preferences. Claude can also search them through MCP.
 - **Lets you fix them.** A dashboard files every note as an index card in its project's drawer, shows what replaced what, and lets you move, restore or forget notes.
+- **Signs you in from any device.** There are no passwords. The sign-in email carries an 8-digit code you can type in any browser, and a link for the browser that asked.
 
 ## How it works
 
@@ -81,6 +82,12 @@ Projects are drawers in a card catalogue, and each note is a typed index card wi
 
 Notes not in any project apply everywhere, in every session.
 
+### 4. Sign in on any device
+
+<img src="docs/media/sign-in-code.png" width="408" alt="prsist's sign-in page after sending the email: Check your email, a field holding the 8-digit code 4821 0937, and a Sign in button">
+
+You often read email on your phone while connecting an app on your laptop, so the sign-in email carries an 8-digit code as well as a link. Type the code wherever you are. The link signs in only the browser that asked for the email, so a mail scanner that opens it can't spend the code. [Why it works this way](docs/design-decisions.md#sign-in-with-a-code-or-a-link-from-one-email).
+
 ## Try it
 
 `src/prsist_demo` is a small stand-in for prsist's MCP server. It has the same three tools and serves [15 made-up notes](src/prsist_demo/notes.json). It runs locally over stdio, with no database, API keys or network. It doesn't contain prsist's extraction pipeline or prompts: it finds notes by shared words, where prsist uses embeddings. Its `recall` also takes an optional project and keeps to it, the way prsist picks the notes a session starts with. prsist's own `recall` searches every note. Its `remember` takes an optional project too, where prsist files each note itself.
@@ -110,10 +117,10 @@ On the 17 reviewed dev sessions, three repeats each, the current prompt captured
 
 ## Design decisions
 
-Why hooks and MCP, why transcripts are deleted within 24 hours, why extraction runs on the server, and what each choice costs: [docs/design-decisions.md](docs/design-decisions.md).
+Why hooks and MCP, why transcripts are deleted within 24 hours, why extraction runs on the server, why sign-in uses an emailed code, and what each choice costs: [docs/design-decisions.md](docs/design-decisions.md).
 
 **Stack:** Python 3.14, FastAPI, FastMCP, Postgres with pgvector (Supabase), a Postgres job queue, Claude Haiku 5.5, Voyage embeddings, React with TanStack Router and Query, and Fly.io.
 
 ## About this repo
 
-Everything here is made up for the demo: the user, the `tide-tables` repo, the trip and the notes. The dashboard screenshots and the GIF come from the real prsist dashboard, run locally against a throwaway fake API that served [the same notes](src/prsist_demo/notes.json). The code in this repo is MIT licensed.
+Everything here is made up for the demo: the user, the `tide-tables` repo, the trip and the notes. The dashboard screenshots and the GIF come from the real prsist dashboard, run locally against a throwaway fake API that served [the same notes](src/prsist_demo/notes.json). The sign-in screenshot is prsist's real sign-in page, filled in with a made-up address and code. The code in this repo is MIT licensed.
