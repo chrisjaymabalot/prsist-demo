@@ -4,7 +4,7 @@ prsist gives Claude, Claude Code and Codex one shared memory. It turns your sess
 
 prsist is in private alpha and its source is private. This repo shows what it does and how it was built, and includes a small stand-in server you can run yourself. **Every note, session and person here is made up.**
 
-![prsist's dashboard: browsing projects, seeing a note a newer one replaced, and forgetting it](docs/media/dashboard-walkthrough.gif)
+![prsist's dashboard: pulling out a project's drawer, finding a note a newer one replaced, and forgetting it](docs/media/dashboard-walkthrough.gif)
 
 <sub>The real prsist dashboard, running locally against a fake API serving this repo's made-up notes. [MP4 version](docs/media/dashboard-walkthrough.mp4).</sub>
 
@@ -13,7 +13,8 @@ prsist is in private alpha and its source is private. This repo shows what it do
 - **Captures automatically.** In Claude Code, a hook sends each session to prsist when it ends or before Claude Code compacts it, so you don't have to ask it to save anything. Codex and the Claude apps connect through MCP for now, where the model saves notes itself. Codex hooks are planned.
 - **Keeps notes, not conversations.** A small model pulls out the preferences, decisions, plans and facts you stated, and updates older notes they contradict. The transcript is deleted as soon as it's processed, and an hourly sweep removes any still waiting after 23 hours.
 - **Gives them back.** A new session in the same repo starts with that project's notes and your global preferences. Claude can also search them through MCP.
-- **Lets you fix them.** A dashboard shows every note by project, what replaced what, and lets you move, restore or forget notes.
+- **Lets you fix them.** A dashboard files every note as an index card in its project's drawer, shows what replaced what, and lets you move, restore or forget notes.
+- **Signs you in from any device.** There are no passwords. The sign-in email carries an 8-digit code you can type in any browser, and a link for the browser that asked.
 
 ## How it works
 
@@ -73,13 +74,19 @@ Claude named the project itself and got only tide-tables notes and global prefer
 
 ### 3. You can see and fix everything
 
-![A project page: live notes from Claude Code sessions, and below them a note that a newer one replaced, with Restore and Forget](docs/media/dashboard-project.png)
+![A project page: the tide-tables drawer pulled out of the catalogue, its live notes as typed index cards, and below them a note a newer one replaced, stamped with the date, with Restore and Forget](docs/media/dashboard-project.png)
 
-Each project lists its live notes and, below them, the notes a newer one replaced, with the text that replaced each one. **Restore** makes a hidden note live again. **Forget** deletes a note and its history for good. Projects can be renamed or merged.
+Projects are drawers in a card catalogue, and each note is a typed index card with its type, date and where it came from. Below the live cards are the notes a newer one replaced, stamped with the date and showing the text that replaced each one. **Restore** makes a hidden note live again. **Forget** deletes a note and its history for good. Projects can be renamed or merged.
 
 ![Global notes that apply in every session, such as writing in UK English and using uv](docs/media/dashboard-not-in-a-project.png)
 
 Notes not in any project apply everywhere, in every session.
+
+### 4. Sign in on any device
+
+<img src="docs/media/sign-in-code.png" width="408" alt="prsist's sign-in page after sending the email: Check your email, a field holding the 8-digit code 4821 0937, and a Sign in button">
+
+You often read email on your phone while connecting an app on your laptop, so the sign-in email carries an 8-digit code as well as a link. Type the code wherever you are. The link signs in only the browser that asked for the email, so a mail scanner that opens it can't spend the code. [Why it works this way](docs/design-decisions.md#sign-in-with-a-code-or-a-link-from-one-email).
 
 ## Try it
 
@@ -110,10 +117,10 @@ On the 17 reviewed dev sessions, three repeats each, the current prompt captured
 
 ## Design decisions
 
-Why hooks and MCP, why transcripts are deleted within 24 hours, why extraction runs on the server, and what each choice costs: [docs/design-decisions.md](docs/design-decisions.md).
+Why hooks and MCP, why transcripts are deleted within 24 hours, why extraction runs on the server, why sign-in uses an emailed code, and what each choice costs: [docs/design-decisions.md](docs/design-decisions.md).
 
 **Stack:** Python 3.14, FastAPI, FastMCP, Postgres with pgvector (Supabase), a Postgres job queue, Claude Haiku 5.5, Voyage embeddings, React with TanStack Router and Query, and Fly.io.
 
 ## About this repo
 
-Everything here is made up for the demo: the user, the `tide-tables` repo, the trip and the notes. The screenshots and the GIF come from the real prsist dashboard, run locally against a throwaway fake API that served [the same notes](src/prsist_demo/notes.json). The code in this repo is MIT licensed.
+Everything here is made up for the demo: the user, the `tide-tables` repo, the trip and the notes. The dashboard screenshots and the GIF come from the real prsist dashboard, run locally against a throwaway fake API that served [the same notes](src/prsist_demo/notes.json). The sign-in screenshot is prsist's real sign-in page, filled in with a made-up address and code. The code in this repo is MIT licensed.
